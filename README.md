@@ -317,3 +317,7 @@ Generate a wiki for your own repo and ingest it: `./scripts/generate-wiki.sh /pa
 [langchain-ai/openwiki](https://github.com/langchain-ai/openwiki), MIT License (upstream commit in
 `.provenance.json`).
 This repo is a community demo and is not affiliated with Google or LangChain.
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE).

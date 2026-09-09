@@ -4,6 +4,8 @@ version = "0.3.0"
 description = "Google's Open Knowledge Format (OKF) and Neo4j, both directions: ingest bundles, query them with GraphRAG, and project the graph back out as portable OKF"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 dependencies = [
     "neo4j>=5.28",
     "neo4j-graphrag[openai]>=1.18",
@@ -38,7 +40,7 @@ okf-graph = "okf_graph.cli:main"
 okf-graph-mcp = "okf_graph.mcp_server:main"
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
