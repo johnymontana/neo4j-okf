@@ -1,6 +1,9 @@
 ---
 type: BigQuery Table
 title: Customer Orders
+# neo4j-okf: added Relate wikilinks for local concepts.
+SOURCED_FROM:
+  - "[[policies/revenue-recognition]]"
 description: One row per completed customer order across web, mobile, and marketplace channels. The grain is the order, not the line item; per-line product detail lives in `order_lines`.
 resource: https://console.cloud.google.com/bigquery?p=acme&d=sales&t=orders
 tags: [sales, orders, revenue]

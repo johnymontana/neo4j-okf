@@ -1,6 +1,14 @@
 ---
 type: Attested Computation
 title: Gross margin for a period
+# neo4j-okf: added Relate wikilinks for local concepts.
+SOURCED_FROM:
+  - "[[policies/margin-standard]]"
+  - "[[policies/revenue-recognition]]"
+EXECUTED_BY:
+  - "[[skills/run-on-bq]]"
+LINKS_TO:
+  - "[[computations/revenue-ytd]]"
 description: Sanctioned SQL that produces the gross-margin figure for a period, per Acme's FY2026 Cost Allocation Standard (full COGS = product + fulfillment + shipping + payment fees).
 tags: [finance, margin, attested]
 runtime: bigquery

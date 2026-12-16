@@ -1,6 +1,11 @@
 ---
 type: Metric
 title: Revenue
+# neo4j-okf: added Relate wikilinks for local concepts.
+SOURCED_FROM:
+  - "[[policies/revenue-recognition]]"
+LINKS_TO:
+  - "[[computations/revenue-ytd]]"
 description: Recognized revenue for a period, per Acme's FY2026 revenue-recognition policy. Backed by an Attested Computation.
 tags: [finance, revenue, headline-metric]
 generated: { by: reference_agent/gemini-2.5-pro, at: 2026-06-30T14:00:00Z }

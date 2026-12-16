@@ -103,10 +103,33 @@ Tests: `uv run pytest -q` (the projection tests skip themselves when no Neo4j is
 | `notebooks/okf_graphrag_demo.ipynb` | the live demo: parse → ingest → explore → baseline RAG trap → graph-aware RAG → Text2Cypher → projection → LLM-authored wiki → (appendix) SimpleKGPipeline domain layer. |
 | `notebooks/openwiki_neo4j_demo.ipynb` | the OpenWiki demo: ingest OpenWiki's own wiki → page graph → groundings → impact analysis → staleness → GraphRAG → MCP finale. |
 | `tests/` | `uv run pytest -q` — parser semantics, round-trip equivalence, document normalization, fetch-policy refusals, the wiki pipeline, the OpenWiki adapter, and (Neo4j-gated) projection. |
-| `bundles/acme_retail/` | sample OKF v0.2 bundle vendored from [GoogleCloudPlatform/knowledge-catalog](https://github.com/GoogleCloudPlatform/knowledge-catalog) (Apache-2.0) so the demo runs offline. |
+| `bundles/acme_retail/` | sample OKF v0.2 bundle from [GoogleCloudPlatform/knowledge-catalog](https://github.com/GoogleCloudPlatform/knowledge-catalog) (Apache-2.0), extended with [Relate wikilinks](#query-acme-retail-with-relate). |
 | `bundles/openwiki_self/` | OpenWiki's own dogfooded wiki (OKF v0.1, MIT) + real `git` sidecars (`.git-changes*.json`, `.repo-files.sample.json`) so the OpenWiki demo runs offline. |
 | `corpus/acme_intranet/` | five documents of simulated org exhaust — a wiki page, a finance memo, a warehouse README, a data dictionary, an on-call runbook — in HTML, markdown and plain text. Input for `okf-graph wiki`. |
 | `slides/okf-neo4j.pptx` | the talk deck (diagrams in `slides/diagrams/`). |
+
+## Query Acme Retail with Relate
+
+With the [Relate 1.7.0 CLI](https://github.com/relatedb/relate/releases/tag/v1.7.0), run this from the repository root to see which metrics cite the same policy.
+
+```sh
+relate query -d bundles/acme_retail --read-only '
+  MATCH (a:metrics)-[:SOURCED_FROM]->(p:policies)<-[:SOURCED_FROM]-(b:metrics)
+  WHERE a.name < b.name
+  RETURN a.title AS first, p.name AS policy, b.title AS second'
+```
+
+Gross Margin and Revenue both cite the revenue recognition policy. Relate reads the nine concepts and 24 relationships directly from the Markdown files.
+
+We added three [OKF v0.2 frontmatter extensions](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md#41-frontmatter) to this copy of Google's sample. Each field is a list of quoted, bundle-relative wikilinks, such as `"[[policies/revenue-recognition]]"` in [Revenue](bundles/acme_retail/metrics/revenue.md).
+
+| Field | Original OKF reference | Distinct relationships |
+| --- | --- | ---: |
+| `LINKS_TO` | Markdown links in the body | 14 |
+| `SOURCED_FROM` | `sources[].resource` | 8 |
+| `EXECUTED_BY` | `executor.resource` | 2 |
+
+The original references remain authoritative. Only include targets that resolve to local concepts. Keep repeated links to the same destination once per field. After editing the bundle, run `uv run pytest -q tests/test_parser.py -k acme_relate` to check the lists and the OKF round trip.
 
 ## The mapping
 

@@ -1,6 +1,9 @@
 ---
 type: Metric
 title: Gross Margin (legacy, pre-FY2026)
+# neo4j-okf: added Relate wikilinks for local concepts.
+LINKS_TO:
+  - "[[metrics/gross-margin]]"
 description: Retired gross-margin definition that included only product cost. Preserved for historical query reproducibility. Do not use for new analyses.
 tags: [finance, margin, deprecated]
 generated: { by: human:jsmith@acme, at: 2024-01-15T10:00:00Z }

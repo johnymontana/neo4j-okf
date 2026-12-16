@@ -1,6 +1,11 @@
 ---
 type: Policy
 title: Acme Retail — Cost Allocation & Margin Standard (FY2026)
+# neo4j-okf: added Relate wikilinks for local concepts.
+LINKS_TO:
+  - "[[computations/gross-margin-period]]"
+  - "[[metrics/gross-margin]]"
+  - "[[metrics/gross-margin-legacy]]"
 description: Finance policy defining COGS composition and the standard gross-margin formula. Introduced FY2026 (superseded a legacy definition that excluded fulfillment/shipping).
 resource: https://wiki.acme.internal/finance/margin-standard
 tags: [finance, policy, margin, cogs]

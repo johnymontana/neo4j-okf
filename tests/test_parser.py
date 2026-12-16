@@ -1,9 +1,11 @@
 """Parser smoke tests — run with `uv run pytest -q`. No Neo4j required."""
 
+import json
 from pathlib import Path
 
 import pytest
 
+from okf_graph.emit import render_bundle
 from okf_graph.parser import parse_bundle, split_sections, type_to_label
 
 ACME = Path(__file__).resolve().parents[1] / "bundles" / "acme_retail"
@@ -67,6 +69,34 @@ def test_sources_and_citations(acme):
 def test_unknown_frontmatter_preserved(acme):
     gm = acme.concepts["acme_retail:metrics/gross-margin"]
     assert gm.extra_frontmatter and "not" in gm.extra_frontmatter
+
+
+def test_acme_relate_wikilinks(acme):
+    """The checked-in lists mirror local OKF references, once per destination."""
+    for concept in acme.concepts.values():
+        expected = {
+            "LINKS_TO": {link.target_id for link in acme.links
+                         if link.source_uid == concept.uid and link.resolved},
+            "SOURCED_FROM": {acme.concepts[src.resolves_to_concept].id
+                             for src in concept.sources if src.resolves_to_concept},
+            "EXECUTED_BY": ({acme.concepts[concept.executor_resource].id}
+                            if concept.executor_resource else set()),
+        }
+        extra = json.loads(concept.extra_frontmatter or "{}")
+        for key, targets in expected.items():
+            wikilinks = sorted(f"[[{target}]]" for target in targets)
+            assert sorted(extra.get(key, [])) == wikilinks, (concept.path, key)
+
+
+def test_acme_relate_round_trip(acme, tmp_path):
+    """An OKF export keeps the custom fields as well as the original metadata."""
+    root = _write_bundle(tmp_path, render_bundle(acme))
+    exported = parse_bundle(root, acme.name)
+    for uid, original in acme.concepts.items():
+        copy = exported.concepts[uid]
+        assert json.loads(copy.extra_frontmatter or "{}") == json.loads(
+            original.extra_frontmatter or "{}")
+        assert copy.sources == original.sources
 
 
 # ---------------------------------------------------------------- synthetic

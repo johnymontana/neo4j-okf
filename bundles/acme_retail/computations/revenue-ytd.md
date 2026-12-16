@@ -1,6 +1,12 @@
 ---
 type: Attested Computation
 title: Revenue for a fiscal year
+# neo4j-okf: added Relate wikilinks for local concepts.
+SOURCED_FROM:
+  - "[[policies/revenue-recognition]]"
+  - "[[tables/orders]]"
+EXECUTED_BY:
+  - "[[skills/run-on-bq]]"
 description: Sanctioned SQL that produces the recognized-revenue figure for a given fiscal year, per Acme's FY2026 Revenue Recognition Policy.
 tags: [finance, revenue, attested]
 runtime: bigquery
