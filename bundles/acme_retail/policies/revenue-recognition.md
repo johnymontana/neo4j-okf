@@ -1,6 +1,13 @@
 ---
 type: Policy
 title: Acme Retail — Revenue Recognition Policy (FY2026)
+# neo4j-okf: added Relate wikilinks for local concepts.
+LINKS_TO:
+  - "[[computations/gross-margin-period]]"
+  - "[[computations/revenue-ytd]]"
+  - "[[metrics/gross-margin]]"
+  - "[[metrics/revenue]]"
+  - "[[tables/orders]]"
 description: Finance policy defining when a customer order is recognized as revenue. Reviewed annually.
 resource: https://wiki.acme.internal/finance/revenue-recognition
 tags: [finance, policy, revenue]

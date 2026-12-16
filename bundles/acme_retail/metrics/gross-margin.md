@@ -1,6 +1,14 @@
 ---
 type: Metric
 title: Gross Margin
+# neo4j-okf: added Relate wikilinks for local concepts.
+SOURCED_FROM:
+  - "[[policies/margin-standard]]"
+  - "[[policies/revenue-recognition]]"
+LINKS_TO:
+  - "[[computations/gross-margin-period]]"
+  - "[[metrics/gross-margin-legacy]]"
+  - "[[metrics/revenue]]"
 description: Gross margin for a period, per Acme's FY2026 Cost Allocation Standard (product cost + inbound fulfillment + outbound shipping + payment fees).
 tags: [finance, margin, headline-metric]
 generated: { by: reference_agent/gemini-2.5-pro, at: 2026-06-30T14:00:00Z }
